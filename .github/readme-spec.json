@@ -1,0 +1,67 @@
+{
+  "title": "shopify-upseller",
+  "repo_slug": "shopify-upseller",
+  "category": "SHOPIFY COMMERCE",
+  "meta_right": "v0.1.0 · FASTAPI · SQLITE",
+  "tagline": "Local upsell rules engine for cart and product pages. FastAPI, SQLite, storefront simulator.",
+  "schematic": "web",
+  "status": "beta",
+  "metrics": [
+    ["STACK", "FastAPI + SQLite"],
+    ["ADMIN UI", "React + Polaris 12"],
+    ["API ROUTES", "12 /api endpoints"],
+    ["MOCK CATALOG", "5 sample products"]
+  ],
+  "buttons": [
+    {"label": "QUICK START", "primary": true},
+    {"label": "API REFERENCE"},
+    {"label": "DEBUG TRACES"}
+  ],
+  "pipeline": [
+    {
+      "title": "Storefront",
+      "lines": ["Simulator / boopug.js", "Product & cart context"]
+    },
+    {
+      "title": "FastAPI Gate",
+      "lines": ["POST /api/evaluate", "Shop & Basic Auth"]
+    },
+    {
+      "title": "Rule Engine",
+      "lines": ["Tags, cols, subtotal", "Schedule, cap, A/B MD5"],
+      "accent": true
+    },
+    {
+      "title": "SQLite WAL",
+      "lines": ["data/boopug.db", "rules, analytics, shops"]
+    },
+    {
+      "title": "Admin & Metrics",
+      "lines": ["Polaris SPA (/admin)", "Rate, revenue, lift"]
+    }
+  ],
+  "telemetry_chart": {
+    "subtitle": "REPO FOOTPRINT / VERIFIED",
+    "rows": [
+      {"label": "Backend API (/api/*)", "pct": 0.55, "value": "12 REST endpoints", "tone": "accent"},
+      {"label": "Web, UI & OAuth routes", "pct": 0.45, "value": "10 app/auth routes", "tone": "neutral"},
+      {"label": "Python requirements", "pct": 0.25, "value": "5 core packages", "tone": "forest"},
+      {"label": "SQLite schema tables", "pct": 0.15, "value": "3 tables (WAL mode)", "tone": "forest"}
+    ]
+  },
+  "demo": {
+    "title": "shopify-upseller · bash",
+    "lines": [
+      {"kind": "cmd", "text": ".\\run.ps1"},
+      {"kind": "dim", "text": "INFO: Uvicorn running on http://127.0.0.1:8000"},
+      {"kind": "cmd", "text": "curl -s http://127.0.0.1:8000/api/health"},
+      {"kind": "ok", "text": "{\"ok\": true, \"app\": \"BooPug Upsell Rules\"}"},
+      {"kind": "cmd", "text": "curl -s http://127.0.0.1:8000/api/evaluate -H \"Content-Type: application/json\" -d @eval.json"},
+      {"kind": "accent", "text": "triggered_rules: [123]  suggestions: [\"Cleaning Kit\"]  ab_bucket: 17"},
+      {"kind": "out", "text": "trace: placement_ok=true  schedule_ok=true  cap_ok=true  subtotal=44.97 (30..60)"}
+    ]
+  },
+  "telemetry": {
+    "github_release": true
+  }
+}
